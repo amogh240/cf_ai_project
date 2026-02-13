@@ -10,7 +10,7 @@ I need to track home improvement projects with status progression, a parts list 
 
  How can I search for real product listings and prices within a Cloudflare Worker? I need web scraping since there are no CORS restrictions. what's the best approach for parsing results and extracting prices from snippets?
 
-My agent calls analyzeProject successfully but then stops and renders the result to the user instead of continuing to call searchParts. The streamText config has stopWhen: stepCountIs(10) which should allow multi-step execution. The tool result even includes a `nextStep` field telling the model to continue. What's causing the loop to stop after the first tool call? Is it the model? 
+My agent calls `analyzeProject` successfully but then stops and renders the result to the user instead of continuing to call `searchParts`. The `streamText` config has `stopWhen: stepCountIs(10)` which should allow multi-step execution. The tool result even includes a `nextStep` field telling the model to continue. What's causing the loop to stop after the first tool call? Is it the model? 
 
 The `ToolInvocationCard` component shows all tool results as simple JSON. I want each tool type to have its own friendly rendering — for example, `searchParts` results should show product cards with name, price, retailer, and a link button, while `analyzeProject` should show a difficulty badge and the analysis as readable text. What's a clean pattern for this in React without making the component too complex?
 
