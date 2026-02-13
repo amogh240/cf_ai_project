@@ -1,0 +1,5 @@
+# Google Custom Search API (free tier: 100 queries/day)
+# Get your API key at: https://console.cloud.google.com/apis/credentials
+# Create a Custom Search Engine at: https://programmablesearchengine.google.com/
+GOOGLE_SEARCH_API_KEY=
+GOOGLE_SEARCH_CX=

@@ -1,0 +1,33 @@
+diff --git a/node_modules/workers-ai-provider/dist/index.js b/node_modules/workers-ai-provider/dist/index.js
+index 12e32e0..877bfdc 100644
+--- a/node_modules/workers-ai-provider/dist/index.js
++++ b/node_modules/workers-ai-provider/dist/index.js
+@@ -478,8 +478,9 @@ function getMappedStream(response) {
+         controller.enqueue({ type: "text-end", id: textId });
+         textId = null;
+       }
++      const hasToolCalls = partialToolCalls.length > 0;
+       controller.enqueue({
+-        finishReason: { unified: "stop", raw: "stop" },
++        finishReason: hasToolCalls ? { unified: "tool-calls", raw: "tool_calls" } : { unified: "stop", raw: "stop" },
+         type: "finish",
+         usage
+       });
+@@ -866,7 +867,7 @@ var WorkersAIChatLanguageModel = class {
+   async doStream(options) {
+     const { args, warnings } = this.getArgs(options);
+     const { messages, images } = convertToWorkersAIChatMessages(options.prompt);
+-    if (args.tools?.length && lastMessageWasUser(messages)) {
++    if (args.tools?.length) {
+       const response2 = await this.doGenerate(options);
+       if (response2 instanceof ReadableStream) {
+         throw new Error("This shouldn't happen");
+@@ -920,7 +921,7 @@ var WorkersAIChatLanguageModel = class {
+               textId = null;
+             }
+             controller.enqueue({
+-              finishReason: mapWorkersAIFinishReason(response2),
++              finishReason: response2.finishReason ?? mapWorkersAIFinishReason(response2),
+               type: "finish",
+               usage: response2.usage
+             });
